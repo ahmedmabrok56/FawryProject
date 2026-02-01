@@ -1,0 +1,42 @@
+<div class="container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="section search-section">
+    <h3>Search External Database (TheMealDB)</h3>
+    <div class="search-bar">
+      <input [(ngModel)]="searchQuery" placeholder="Search product (e.g. Pasta)" (keyup.enter)="search()" />
+      <button (click)="search()">Search</button>
+    </div>
+
+    <div class="results-grid" *ngIf="searchResults.length > 0">
+      <div class="card" *ngFor="let item of searchResults">
+        <img [src]="item.image" alt="{{item.name}}">
+        <div class="info">
+          <h4>{{item.name}}</h4>
+          <p>{{item.category}}</p>
+          <button (click)="addToApproved(item)">+ Approve</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section approved-section">
+    <h3>Approved Items Database</h3>
+    <div class="results-grid">
+      <div class="card approved" *ngFor="let item of approvedProducts()">
+        <img [src]="item.image" alt="{{item.name}}">
+        <div class="info">
+          <h4>{{item.name}}</h4>
+          <p><strong>{{item.brand}}</strong></p>
+          <p>${{item.price}} | {{item.calories}} cal</p>
+          <button class="danger" (click)="removeFromApproved(item.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="approvedProducts().length === 0" class="empty-state">
+      No items approved yet. Search above to add items.
+    </div>
+  </div>
+</div>

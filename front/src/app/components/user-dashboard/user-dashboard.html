@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="header">
+    <h1>Available Groceries</h1>
+    <div class="filters">
+      <input type="text" placeholder="Search products..." [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)" class="search-input" aria-label="Search products">
+
+      <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)" class="category-select"
+        aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories()" [value]="cat">{{cat}}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    <div class="card" *ngFor="let item of filteredProducts()">
+      <img [src]="item.image" alt="{{item.name}}">
+      <div class="card-body">
+        <div class="card-header">
+          <h3>{{item.name}}</h3>
+          <span class="badge">{{item.category}}</span>
+        </div>
+        <p class="price">${{item.price}}</p>
+        <div class="card-actions">
+          <button class="btn-secondary" (click)="viewDetails(item)">Details</button>
+          <button *ngIf="!isProductInList(item.id)" (click)="addToShoppingList(item)" class="btn-primary">Add to
+            List</button>
+          <button *ngIf="isProductInList(item.id)" class="btn-success" disabled>In List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredProducts().length === 0" class="empty">
+    <p>No products match your search/filter.</p>
+  </div>
+
+  <!-- Shopping List Section -->
+  <div class="shopping-list-section" *ngIf="shoppingList().length > 0">
+    <hr>
+    <h2>My Shopping List</h2>
+    <div class="shopping-list-grid">
+      <div class="shopping-item" *ngFor="let item of shoppingList()">
+        <img [src]="item.image" alt="{{item.name}}">
+        <div class="item-info">
+          <h4>{{item.name}}</h4>
+          <p class="price">${{item.price}}</p>
+        </div>
+        <button class="remove-btn" (click)="removeFromShoppingList(item.id)">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" *ngIf="selectedProduct()" (click)="closeDetails()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <span class="close-btn" (click)="closeDetails()">&times;</span>
+
+      <div class="modal-content">
+        <img [src]="selectedProduct()!.image" alt="{{selectedProduct()!.name}}">
+        <div class="details">
+          <h2>{{selectedProduct()!.name}}</h2>
+          <div class="badges">
+            <span class="badge">{{selectedProduct()!.category}}</span>
+            <span class="badge">{{selectedProduct()!.calories}} kcal</span>
+          </div>
+          <p class="brand">Brand: {{selectedProduct()!.brand}}</p>
+          <p class="price-lg">${{selectedProduct()!.price}}</p>
+
+          <div class="description">
+            <h4>Cooking Instructions / Description:</h4>
+            <p>{{selectedProduct()!.instructions?.slice(0, 300) || 'No description available.'}}...</p>
+          </div>
+          <button (click)="addToShoppingList(selectedProduct()!)" [disabled]="isProductInList(selectedProduct()!.id)"
+            class="btn-primary full-width">
+            {{isProductInList(selectedProduct()!.id) ? 'Already in List' : 'Add to Shopping List'}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

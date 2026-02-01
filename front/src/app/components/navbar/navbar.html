@@ -1,0 +1,10 @@
+<nav *ngIf="user()" class="navbar">
+  <div class="container nav-content">
+    <div class="logo">FoodManager</div>
+    <div class="nav-links">
+      <a routerLink="/admin" routerLinkActive="active" *ngIf="user() === 'admin'">Admin Panel</a>
+      <a routerLink="/user" routerLinkActive="active" *ngIf="user() === 'user'">Store</a>
+      <button (click)="auth.logout()" class="logout-btn">Logout ({{user()}})</button>
+    </div>
+  </div>
+</nav>
